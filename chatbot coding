@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+#define MAX_INPUT 100
+
+// Convert string to lowercase
+void toLowerCase(char *str) {
+    for (int i = 0; str[i]; i++)
+        str[i] = tolower(str[i]);
+}
+
+int main() {
+    char input[MAX_INPUT];
+
+    printf("Chatbot: Hello! I'm a simple chatbot. Type 'bye' or 'goodbye' to exit.\n");
+
+    while (1) {
+        printf("You: ");
+        fgets(input, MAX_INPUT, stdin);
+
+        // Remove newline character
+        input[strcspn(input, "\n")] = 0;
+
+        // Convert input to lowercase to allow case-insensitive comparison
+        toLowerCase(input);
+
+        // Check for greetings and responses
+        if (strcmp(input, "hi") == 0 || strcmp(input, "hello") == 0) {
+            printf("Chatbot: Hello there! How can I assist you today?\n");
+        }
+        else if (strcmp(input, "good morning") == 0) {
+            printf("Chatbot: Good morning! Hope you have a great day ahead!\n");
+        }
+        else if (strcmp(input, "good day") == 0) {
+            printf("Chatbot: Good day to you too!\n");
+        }
+        else if (strcmp(input, "good evening") == 0) {
+            printf("Chatbot: Good evening! How was your day?\n");
+        }
+        else if (strcmp(input, "good night") == 0) {
+            printf("Chatbot: Good night! Sleep well.\n");
+        }
+        else if (strcmp(input, "how are you?") == 0) {
+            printf("Chatbot: I'm just a program, but I'm functioning as expected!\n");
+        }
+        else if (strcmp(input, "what is your name?") == 0) {
+            printf("Chatbot: I'm a simple rule-based chatbot.\n");
+        }
+        else if (strcmp(input, "bye") == 0 || strcmp(input, "goodbye") == 0) {
+            printf("Chatbot: Goodbye! Take care.\n");
+            break;
+        }
+        else {
+            printf("Chatbot: I'm sorry, I don't understand that.\n");
+        }
+    }
+
+    return 0;
+}
