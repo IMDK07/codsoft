@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h> 
+#include <math.h>
+
+
+#define USERS 4
+#define MOVIES 5
+
+// Sample data: rows = users, columns = movies, ratings from 1-5, 0 = not rated
+int ratings[USERS][MOVIES] = {
+    {5, 3, 0, 1, 0},  // User 0
+    {4, 0, 0, 1, 2},  // User 1
+    {0, 0, 5, 4, 0},  // User 2
+    {3, 3, 4, 0, 0}   // User 3
+};
+
+// Function to calculate similarity (number of common rated movies)
+int calculate_similarity(int user1[], int user2[]) {
+    int similarity = 0;
+    for (int i = 0; i < MOVIES; i++) {
+        if (user1[i] != 0 && user2[i] != 0) {
+            similarity += abs(user1[i] - user2[i]) <= 1; // consider similar if rating diff <= 1
+        }
+    }
+    return similarity;
+}
+
+// Recommend a movie
+void recommend_movie(int target_user_index) {
+    int max_similarity = -1;
+    int similar_user_index = -1;
+
+    for (int i = 0; i < USERS; i++) {
+        if (i == target_user_index) continue;
+        int sim = calculate_similarity(ratings[target_user_index], ratings[i]);
+        if (sim > max_similarity) {
+            max_similarity = sim;
+            similar_user_index = i;
+        }
+    }
+
+    if (similar_user_index == -1) {
+        printf("No similar user found.\n");
+        return;
+    }
+
+    printf("Most similar user to user %d is user %d.\n", target_user_index, similar_user_index);
+
+    // Recommend a movie
+    for (int i = 0; i < MOVIES; i++) {
+        if (ratings[target_user_index][i] == 0 && ratings[similar_user_index][i] >= 4) {
+            printf("We recommend you to watch movie %d (rated %d by similar user).\n", i, ratings[similar_user_index][i]);
+            return;
+        }
+    }
+
+    printf("No suitable recommendation found.\n");
+}
+
+int main() {
+    int user_index;
+
+    printf("Enter user index (0 to %d): ", USERS - 1);
+    scanf("%d", &user_index);
+
+    if (user_index < 0 || user_index >= USERS) {
+        printf("Invalid user index.\n");
+        return 1;
+    }
